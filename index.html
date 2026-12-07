@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="SENTINELX turns web activity into understandable behavioral security insights.">
+  <title>SENTINELX — Behavioral Security Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard" aria-label="SENTINELX home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-name">SENTINEL<span>X</span><small>BEHAVIORAL INTELLIGENCE</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><i>◈</i> Overview</button>
+        <div class="nav-caption">MONITOR</div>
+        <button class="nav-link" data-page="activity"><i>⌁</i> Activity monitor</button>
+        <button class="nav-link" data-page="behavior"><i>◎</i> Behavioral profiles</button>
+        <button class="nav-link" data-page="anomalies"><i>⌁</i> Anomaly detection <span class="nav-count" id="nav-anomalies">—</span></button>
+        <button class="nav-link" data-page="risk"><i>△</i> Risk analysis</button>
+        <button class="nav-link" data-page="explain"><i>✳</i> Explainable AI</button>
+        <div class="nav-caption">INVESTIGATE</div>
+        <button class="nav-link" data-page="patterns"><i>⌘</i> Pattern explorer</button>
+        <button class="nav-link" data-page="simulator"><i>▷</i> What-if simulator</button>
+        <button class="nav-link" data-page="investigation"><i>▤</i> Investigation room</button>
+        <button class="nav-link" data-page="models"><i>⌬</i> Model comparison</button>
+        <div class="nav-caption">RESOURCES</div>
+        <button class="nav-link" data-page="reports"><i>▧</i> Reports</button>
+        <button class="nav-link" data-page="learn"><i>✦</i> Learning center</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-status"><span class="pulse"></span><span><b>LOCAL ANALYSIS</b><small>Your data stays on this device</small></span></div>
+        <div class="version">SENTINELX <span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>SECURITY INTELLIGENCE</span><b>/</b><strong id="crumb">OVERVIEW</strong></div>
+        <div class="top-actions">
+          <label class="method-select">DETECTION
+            <select id="method-select" aria-label="Anomaly detection method">
+              <option value="isolation_forest">Isolation Forest</option>
+              <option value="local_outlier_factor">Local Outlier Factor</option>
+              <option value="z_score">Z-score</option>
+              <option value="rule_based">Rule-based baseline</option>
+            </select>
+          </label>
+          <span class="live-pill"><i></i> SYSTEM READY</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <div id="toast" class="toast" role="status"></div>
+        <section class="page active" id="page-dashboard">
+          <div class="hero-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> BEHAVIORAL SECURITY INTELLIGENCE</div>
+              <h1>Understand behavior.<br><span>Detect the unusual.</span></h1>
+              <p class="hero-copy">A clearer view of application activity. Find deviations, understand the signals, and decide what deserves a closer look.</p>
+              <div class="hero-actions"><button class="button primary" data-go="activity">Explore activity <span>↗</span></button><button class="button quiet" data-go="learn">How it works <span>→</span></button></div>
+            </div>
+            <div class="orb-wrap" aria-hidden="true">
+              <div class="orb-grid"></div><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div>
+              <div class="orb-center"><span class="orb-dot"></span><span>LIVE<br>BEHAVIOR</span></div>
+              <span class="orb-node node-one"></span><span class="orb-node node-two"></span><span class="orb-node node-three"></span>
+              <div class="orb-label label-one">SIGNAL / 04</div><div class="orb-label label-two">PATTERN MATCH</div>
+            </div>
+          </div>
+          <div class="section-heading"><div><div class="eyebrow">YOUR DATASET</div><h2>Security overview</h2></div><div class="last-refresh"><span class="pulse"></span> Calculated from processed activity <span id="last-refresh">—</span></div></div>
+          <div class="metric-grid" id="metrics"></div>
+          <div class="dashboard-grid">
+            <article class="panel trend-panel"><div class="panel-head"><div><h3>Activity over time</h3><p>Observed records and flagged deviations</p></div><span class="tag">LAST 72 HOURS</span></div><div id="trend-chart" class="chart-area"></div></article>
+            <article class="panel risk-panel"><div class="panel-head"><div><h3>Risk distribution</h3><p>Transparent heuristic risk indicators</p></div><span class="info-dot" title="Risk is an investigation indicator, not proof of malicious intent.">i</span></div><div id="risk-chart" class="risk-chart"></div></article>
+            <article class="panel users-panel"><div class="panel-head"><div><h3>Users to review</h3><p>Ranked by observed risk score</p></div><button class="text-button" data-go="behavior">All profiles →</button></div><div id="top-users"></div></article>
+            <article class="panel events-panel"><div class="panel-head"><div><h3>Recent signals</h3><p>Flagged activity is not a confirmed attack</p></div><button class="text-button" data-go="anomalies">View all →</button></div><div id="recent-events"></div></article>
+          </div>
+          <div class="disclaimer"><span>ⓘ</span><div><b>Context matters.</b> Unsupervised models rank behavior that differs from this dataset; they do not prove malicious intent or predict attack probability. Verify each signal before taking action.</div></div>
+        </section>
+
+        <section class="page" id="page-activity">
+          <div class="page-intro"><div class="eyebrow">MONITOR · WEB ACTIVITY</div><h1>Activity monitor</h1><p>Search, filter, inspect, or load a CSV. Records are analyzed locally by the SENTINELX API.</p></div>
+          <div class="toolbar panel"><div class="search-wrap"><span>⌕</span><input id="activity-search" placeholder="Search endpoint, IP, status…" autocomplete="off"></div><select id="user-filter" aria-label="Filter by user"><option value="">All users</option></select><select id="time-filter" aria-label="Filter by time"><option value="0">Any time</option><option value="24">Last 24 hours</option><option value="168">Last 7 days</option></select><select id="risk-filter"><option value="">All risk levels</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select><button class="button secondary" id="upload-trigger">↑ Upload CSV</button><input id="csv-input" type="file" accept=".csv,text/csv" hidden><a class="button quiet" href="/api/dataset.csv">↓ Download dataset</a><a class="button quiet" href="/api/export.csv" id="export-link">↓ Export analyzed CSV</a></div>
+          <div class="table-wrap panel"><div class="table-top"><span id="activity-count">Loading records…</span><span class="muted">Synthetic demo data · upload your own CSV to replace it</span></div><div id="activity-table"></div></div>
+          <div class="note-strip">Accepted fields: <code>user_id</code>, <code>timestamp</code>, <code>endpoint</code>. Other supported fields have safe defaults. Maximum CSV size: 5 MB / 10,000 rows.</div>
+        </section>
+
+        <section class="page" id="page-behavior"><div class="page-intro"><div class="eyebrow">MONITOR · BEHAVIORAL FINGERPRINT</div><h1>Behavioral profiles</h1><p>Per-user median activity summaries provide a baseline for event-level deviations. At least three records are needed for a meaningful comparison; small samples and changing patterns can make profiles unreliable.</p></div><div id="profiles-grid" class="profile-grid"></div></section>
+
+        <section class="page" id="page-anomalies"><div class="page-intro"><div class="eyebrow">MONITOR · UNSUPERVISED DETECTION</div><h1>Anomaly detection</h1><p>Review unusual records, the selected method, and the strongest contributing signals.</p></div><div class="callout blue-callout"><b>Score ≠ probability.</b> A higher anomaly score means an observation ranks as more unusual within this dataset. It is not a calibrated chance of an attack.</div><div class="table-wrap panel"><div id="anomaly-table"></div></div></section>
+
+        <section class="page" id="page-risk"><div class="page-intro"><div class="eyebrow">INVESTIGATE · RISK ANALYSIS</div><h1>Risk analysis</h1><p>A transparent, additive heuristic highlights activity that may warrant human review.</p></div><div class="risk-formula panel"><h3>How the indicator is calculated</h3><div class="formula-grid"><div><b>28 pts</b><span>Request volume<br><small>scaled to 60 requests</small></span></div><div><b>25 pts</b><span>Failed logins<br><small>scaled to 5 attempts</small></span></div><div><b>24 pts</b><span>Data transfer<br><small>scaled to 2 MB</small></span></div><div><b>13 pts</b><span>Session duration<br><small>scaled to 2 hours</small></span></div><div><b>10 pts</b><span>Model flagged<br><small>binary signal</small></span></div></div><div class="risk-bands"><span>0–24 LOW</span><span>25–49 MEDIUM</span><span>50–74 HIGH</span><span>75–100 CRITICAL</span></div><p>Each component is capped; the total ranges from 0 to 100. This is a prioritization aid, not proof of malicious intent.</p></div><div id="risk-table" class="table-wrap panel"></div></section>
+
+        <section class="page" id="page-explain"><div class="page-intro"><div class="eyebrow">INVESTIGATE · EXPLAINABLE AI</div><h1>Understand the signal</h1><p>Plain-language explanations connect observed activity to concrete indicators.</p></div><div id="explain-list" class="explain-list"></div></section>
+
+        <section class="page" id="page-patterns"><div class="page-intro"><div class="eyebrow">INVESTIGATE · PATTERN EXPLORER</div><h1>Behavioral pattern explorer</h1><p>These categories describe observable activity patterns, not confirmed attacks or attribution.</p></div><div id="pattern-grid" class="pattern-grid"></div><div class="panel pattern-timeline"><div class="panel-head"><div><h3>Signals through time</h3><p>Observed anomaly count by hour</p></div></div><div id="pattern-chart" class="chart-area"></div></div></section>
+
+        <section class="page" id="page-simulator"><div class="page-intro"><div class="eyebrow">INVESTIGATE · LOCAL LAB</div><h1>What-if simulator</h1><p>Generate one controlled synthetic event and compare it with your dataset. This does not send network traffic.</p></div><div class="sim-layout"><form id="simulation-form" class="panel sim-form"><label>Scenario<select id="sim-scenario"><option value="request_spike">Request spike</option><option value="failed_login">Repeated login failures</option><option value="unusual_hour">Unusual login time</option><option value="long_session">Extended session</option><option value="large_transfer">Large data transfer</option><option value="normal">Typical browsing</option></select></label><div class="range-control"><label for="sim-requests">Requests <output id="out-requests">80</output></label><input id="sim-requests" type="range" min="1" max="200" value="80"></div><div class="range-control"><label for="sim-failures">Failed logins <output id="out-failures">0</output></label><input id="sim-failures" type="range" min="0" max="15" value="0"></div><div class="range-control"><label for="sim-duration">Session duration (minutes) <output id="out-duration">15</output></label><input id="sim-duration" type="range" min="1" max="240" value="15"></div><div class="range-control"><label for="sim-transfer">Data transferred (MB) <output id="out-transfer">0.1</output></label><input id="sim-transfer" type="range" min="0" max="50" value="0.1" step="0.1"></div><div class="range-control"><label for="sim-hour">Activity hour <output id="out-hour">14:00</output></label><input id="sim-hour" type="range" min="0" max="23" value="14"></div><button class="button primary full-button" type="submit">Run local simulation <span>→</span></button></form><div id="simulation-result" class="panel sim-result"><div class="empty-state"><span class="empty-icon">◈</span><b>Simulation ready</b><span>Adjust the scenario and run it to inspect a calculated result.</span></div></div></div></section>
+
+        <section class="page" id="page-investigation"><div class="page-intro"><div class="eyebrow">INVESTIGATE · CASE WORKSPACE</div><h1>Investigation room</h1><p>Review an event, save a note, and track which activity has been reviewed. Notes are stored in the local SQLite database.</p></div><div class="investigation-layout"><div class="panel"><div class="panel-head"><div><h3>Flagged activity</h3><p>Select an event to inspect</p></div></div><div id="case-events"></div></div><div id="case-detail" class="panel case-detail"><div class="empty-state"><span class="empty-icon">▤</span><b>Select a signal</b><span>Review event context and record investigation notes here.</span></div></div></div><div class="panel notes-panel"><div class="panel-head"><div><h3>Investigation notes</h3><p>Persisted locally · avoid entering personal or secret information</p></div></div><div id="notes-list"></div></div></section>
+
+        <section class="page" id="page-models"><div class="page-intro"><div class="eyebrow">ANALYZE · METHOD COMPARISON</div><h1>Model comparison</h1><p>Methods see data differently. Counts are computed from this dataset; no accuracy claims without ground-truth labels.</p></div><div id="model-cards" class="model-grid"></div><div class="callout amber-callout"><b>Unsupervised limitations.</b> Anomaly detection finds rarity, not intent. Results depend on features, data quality, sample size, contamination settings, and the baseline population. Without labeled outcomes, precision, recall, F1, and confusion matrices cannot be calculated meaningfully.</div></section>
+
+        <section class="page" id="page-reports"><div class="page-intro"><div class="eyebrow">RESOURCES · REPORTING</div><h1>Reports & exports</h1><p>Download an analysis summary, the source dataset currently loaded in the app, or processed results.</p></div><div class="report-grid"><article class="panel report-card"><div class="report-icon">▧</div><h3>Security analysis report</h3><p>PDF summary with dataset totals, selected method, risk distribution, high-risk events, and interpretation notes.</p><a class="button primary" id="pdf-link" href="/api/report.pdf">Download PDF <span>↓</span></a></article><article class="panel report-card"><div class="report-icon cyan">⌁</div><h3>Processed activity data</h3><p>CSV export includes the records alongside anomaly score, heuristic risk, classification, and explanations.</p><a class="button secondary" id="report-csv" href="/api/export.csv">Download analyzed CSV <span>↓</span></a></article><article class="panel report-card"><div class="report-icon">▤</div><h3>Source dataset</h3><p>Download the complete activity records currently stored in SENTINELX, without calculated model fields.</p><a class="button secondary" href="/api/dataset.csv">Download dataset <span>↓</span></a></article></div></section>
+
+        <section class="page" id="page-learn"><div class="page-intro"><div class="eyebrow">RESOURCES · LEARNING CENTER</div><h1>Make sense of the signals</h1><p>A quick guide to the ideas behind behavioral anomaly detection.</p></div><div class="learning-grid">
+          <article class="panel lesson"><span class="lesson-index">01 / ACTIVITY</span><h3>What is web activity?</h3><p>A record of an interaction with an application: who made it, when, which endpoint was accessed, and how the request behaved. Logs can be incomplete or contain sensitive information.</p></article>
+          <article class="panel lesson"><span class="lesson-index">02 / BASELINES</span><h3>Normal and unusual</h3><p>“Normal” means common in the data used for comparison—not safe. “Unusual” means different from the comparison group—not necessarily harmful. A new feature release can shift normal patterns.</p></article>
+          <article class="panel lesson"><span class="lesson-index">03 / ISOLATION FOREST</span><h3>Isolation Forest</h3><p>Builds random decision trees. Unusual observations tend to be separated from the rest in fewer splits. Its score ranks isolation; it does not estimate attack probability.</p></article>
+          <article class="panel lesson"><span class="lesson-index">04 / LOCAL DENSITY</span><h3>Local Outlier Factor</h3><p>Compares a point's local density with nearby points. It can find local outliers that global comparisons miss. SENTINELX standardizes numeric features before distance-based comparisons; neighborhood size still affects results.</p></article>
+          <article class="panel lesson"><span class="lesson-index">05 / STATISTICS</span><h3>Z-score</h3><p>Measures how far a value is from the dataset mean in standard deviations. This demo flags a record when any numeric feature is at least three standard deviations away. Skewed data can mislead it.</p></article>
+          <article class="panel lesson"><span class="lesson-index">06 / PRIORITIZATION</span><h3>Risk scoring</h3><p>A transparent set of weighted indicators helps prioritize review. A score summarizes chosen heuristics; it is not a calibrated probability or verdict on a person.</p></article>
+          <article class="panel lesson"><span class="lesson-index">07 / INTERPRETATION</span><h3>Explainable AI</h3><p>Explanations surface concrete activity indicators for investigation. They are helpful clues, not a complete causal account of why a model made its decision.</p></article>
+          <article class="panel lesson"><span class="lesson-index">08 / RESPONSIBILITY</span><h3>Investigate with care</h3><p>Check data quality, user context, expected change windows, and corroborating evidence. Minimize personal data, restrict access, and follow your organization's review process.</p></article>
+        </div></section>
+        <footer class="footer">SENTINELX <span>·</span> Educational and research tool <span>·</span> Anomaly is a signal, not a verdict</footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

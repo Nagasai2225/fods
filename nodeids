@@ -1,0 +1,11 @@
+[
+  "backend/test_main.py::test_activity_filters_use_full_dataset_scores",
+  "backend/test_main.py::test_detection_methods_return_dataset_derived_results[isolation_forest]",
+  "backend/test_main.py::test_detection_methods_return_dataset_derived_results[local_outlier_factor]",
+  "backend/test_main.py::test_detection_methods_return_dataset_derived_results[rule_based]",
+  "backend/test_main.py::test_detection_methods_return_dataset_derived_results[z_score]",
+  "backend/test_main.py::test_simulation_export_report_and_investigation",
+  "backend/test_main.py::test_source_dataset_download_has_unprocessed_activity_only",
+  "backend/test_main.py::test_upload_rejects_malformed_numeric_fields",
+  "backend/test_main.py::test_upload_validates_and_evaluates_ground_truth"
+]
